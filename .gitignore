@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+dist/
+.expo/
+.expo-verify*/
+android/
+ios/
+npm-debug.log*
+*.apk
+*.aab
+*.log

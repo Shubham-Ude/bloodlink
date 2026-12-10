@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "BloodLink Donor",
+    "slug": "bloodlink-donor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.bloodlink.donor",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "BloodLink uses your location to match you with nearby emergency blood requests.",
+          "locationAlwaysAndWhenInUsePermission": "BloodLink updates your coarse distance (>1 km moves) in the background so nearby hospitals can reach you during emergencies.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ]
+  }
+}

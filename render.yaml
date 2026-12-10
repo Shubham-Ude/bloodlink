@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: bloodlink-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AUTO_SEED_IF_EMPTY
+        value: "true"
+      - key: ESCALATION_TIER_RADII_KM
+        value: 5,15,35
+      - key: ESCALATION_TIER_TIMEOUT_MS
+        value: "45000"
+
+  - type: web
+    name: bloodlink-hospital-web
+    runtime: static
+    rootDir: hospital-web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: bloodlink-server
+          property: host
