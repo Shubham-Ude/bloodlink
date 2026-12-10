@@ -10,7 +10,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_BASE_URL": "https://bloodlink-server.onrender.com"
+        "EXPO_PUBLIC_API_BASE_URL": "https://bloodlink-server-qc0j.onrender.com"
       }
     },
     "production": {
@@ -18,7 +18,7 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_BASE_URL": "https://bloodlink-server.onrender.com"
+        "EXPO_PUBLIC_API_BASE_URL": "https://bloodlink-server-qc0j.onrender.com"
       }
     }
   }

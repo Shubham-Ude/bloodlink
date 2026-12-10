@@ -33,4 +33,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://bloodlink-server.onrender.com
+        value: https://bloodlink-server-qc0j.onrender.com
