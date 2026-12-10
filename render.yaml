@@ -17,7 +17,7 @@ services:
       - key: AUTO_SEED_IF_EMPTY
         value: "true"
       - key: ESCALATION_TIER_RADII_KM
-        value: 5,15,35
+        value: "5,15,35"
       - key: ESCALATION_TIER_TIMEOUT_MS
         value: "45000"
 
@@ -26,14 +26,11 @@ services:
     runtime: static
     rootDir: hospital-web
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    staticPublishPath: ./dist
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        fromService:
-          type: web
-          name: bloodlink-server
-          property: host
+        value: https://bloodlink-server.onrender.com
